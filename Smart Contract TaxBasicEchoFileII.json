@@ -1,0 +1,29 @@
+Smart Contract: TaxBasicEchoFileII.sol
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract TaxBasicEchoFileII is ERC721URIStorage, Ownable {
+    uint256 public tokenIdCounter;
+
+    constructor() ERC721("Tax Basic: Echo File II", "TAXECHO2") {}
+
+    function mintEchoFile(address recipient, string memory tokenURI) public onlyOwner returns (uint256) {
+        uint256 newItemId = tokenIdCounter;
+        _safeMint(recipient, newItemId);
+        _setTokenURI(newItemId, tokenURI);
+        tokenIdCounter += 1;
+        return newItemId;
+    }
+}
+
+Deployment Notes
+Network: Cronos (EVM-compatible)
+Token Name: Tax Basic: Echo File II
+Symbol: TAXECHO2
+Minting Function: mintEchoFile(address recipient, string memory tokenURI)
+Token URI: Use your IPFS link:
+ ipfs://bafkreie7wndxrhb4akj2hno2dgmuaxizzzhozpvvms2hg6oqdc743cug2i
+
